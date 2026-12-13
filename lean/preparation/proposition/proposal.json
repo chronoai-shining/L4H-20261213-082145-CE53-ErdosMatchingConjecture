@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n,r,k$ be integers with $r\\ge 3$, $k\\ge 1$, and $n\\ge rk$.",
+      "id": "parameter-range",
+      "lean_fragment": "∀ (n r k : ℕ), 3 ≤ r → 0 < k → r * k ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每条边是顶点集的一个 $r$ 元子集，每个子集至多出现一次。",
+      "id": "simple-uniform-edges",
+      "lean_fragment": "let admissible : Finset (Finset (Fin n)) → Prop := fun edges =>\n    (∀ edge ∈ edges, edge.card = r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "不含 $k$ 条两两顶点不交的边",
+      "id": "forbidden-matching",
+      "lean_fragment": "¬ (∃ matching : Finset (Finset (Fin n)),\n        matching ⊆ edges ∧ matching.card = k ∧\n          (∀ edge ∈ matching, ∀ other ∈ matching, edge ≠ other → Disjoint edge other))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "第一项计数固定的 $rk-1$ 个顶点中的所有 $r$ 元子集。",
+      "id": "clique-count",
+      "lean_fragment": "Nat.choose (r * k - 1) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all $r$-element subsets meeting a fixed set of $k-1$ vertices.",
+      "id": "cover-count",
+      "lean_fragment": "Nat.choose n r - Nat.choose (n - (k - 1)) r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "在所有具有 $n$ 个顶点且不含 $k$ 条两两顶点不交的边的简单 $r$ 均匀超图中，最大边数为\n\n$$\\max\\left\\{\\binom{rk-1}{r},\\ \\binom{n}{r}-\\binom{n-k+1}{r}\\right\\}.$$",
+      "id": "upper-bound",
+      "lean_fragment": "(∀ edges : Finset (Finset (Fin n)), admissible edges → edges.card ≤ bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Among all simple $r$-uniform hypergraphs on $n$ vertices with no $k$ pairwise vertex-disjoint edges, the maximum number of edges is\n\n$$\\max\\left\\{\\binom{rk-1}{r},\\ \\binom{n}{r}-\\binom{n-k+1}{r}\\right\\}.$$",
+      "id": "attainment",
+      "lean_fragment": "(∃ edges : Finset (Finset (Fin n)), admissible edges ∧ edges.card = bound)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若 $n<rk$，则完全超图也不含这样的匹配，最大边数为 $\\binom{n}{r}$。",
+      "id": "small-vertex-range",
+      "lean_fragment": "r * k ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0671d4529d84f5565ec5ff5f751d71a927255782",
+  "reading": {
+    "en": {
+      "contribution": "The Lean goal expresses the maximum on a fixed vertex set through an upper bound that applies to every admissible edge family and an edge family attaining the bound. It covers every vertex set large enough to admit the forbidden matching.",
+      "credit": "Paul Erdős proposed the threshold in 1965 and proved the range with sufficiently many vertices. Erdős and Tibor Gallai settled graphs, and Erdős, Chao Ko and Richard Rado settled the two-edge case when the vertex set can contain two disjoint edges. Peter Frankl completed uniformity three after work by Frankl, Rödl and Ruciński and by Łuczak and Mieczkowska. The cited 2026 work of Jianfeng Hou, Caiyun Hu and Xizhi Liu covers uniformity four for matching number bounds of at least 6004. Mengyu Cao, Hong Liu and Haixiang Zhang extend the range in which the fixed-set construction is extremal.",
+      "motivation": "How many edges force a matching of a prescribed size in a simple uniform hypergraph? Two constructions avoid that matching by using too few vertices or by making every edge meet a fixed set smaller than the matching.",
+      "statement": "Among all simple $r$-uniform hypergraphs on $n$ vertices with no $k$ pairwise vertex-disjoint edges, the maximum number of edges is\n\n$$\\max\\left\\{\\binom{rk-1}{r},\\ \\binom{n}{r}-\\binom{n-k+1}{r}\\right\\}.$$\n\nThe two terms count, respectively, all $r$-element subsets of a fixed set of $rk-1$ vertices and all $r$-element subsets meeting a fixed set of $k-1$ vertices.",
+      "title": "Erdős matching conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 目标同时给出适用于每个合格边族的边数上界，以及达到上界的边族。适用范围涵盖顶点数足以容纳所禁匹配的情形。",
+      "credit": "保罗·埃尔德什于 1965 年提出这一阈值，并证明了顶点数充分大的区间。埃尔德什与 Tibor Gallai 解决了图的情形，埃尔德什、柯召与 Richard Rado 解决了顶点足以容纳两条边时禁止两条不交边的情形。继 Frankl、Rödl、Ruciński 和 Łuczak、Mieczkowska 的工作之后，Peter Frankl 完成了三均匀情形。Jianfeng Hou、Caiyun Hu、Xizhi Liu 的 2026 年文献覆盖匹配数上限至少为 6004 的四均匀情形。Mengyu Cao、Hong Liu、Haixiang Zhang 扩大了固定集合命中族构造达到极值的范围。",
+      "motivation": "简单均匀超图需要多少条边，才必然出现指定大小的匹配？两种构造都能避开这种匹配。一种把边集中在过少的顶点上，另一种让每条边都与同一个小于匹配大小的固定顶点集相交。",
+      "statement": "在所有具有 $n$ 个顶点且不含 $k$ 条两两顶点不交的边的简单 $r$ 均匀超图中，最大边数为\n\n$$\\max\\left\\{\\binom{rk-1}{r},\\ \\binom{n}{r}-\\binom{n-k+1}{r}\\right\\}.$$\n\n第一项计数固定的 $rk-1$ 个顶点中的所有 $r$ 元子集。第二项计数与固定的 $k-1$ 个顶点相交的所有 $r$ 元子集。",
+      "title": "埃尔德什匹配猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-082145-CE53-ErdosMatchingConjecture",
+  "review_scope": {
+    "boundary_cases": "k=1 时无匹配迫使边族为空而两项皆零。k=2 且 n≥2r 时无二匹配等价于任意两条不同边都有共同顶点，Erdős–Ko–Rado 给出固定一点的极值。n=rk 时分块计数给出 C(n−1,r)。n<rk 时最大边数是 C(n,r)，特别在 n=rk−1 恰好也等于上游公式。",
+    "correspondence": {
+      "conclusion": "每个合格边族的边数至多为两项计数的最大值，并存在一个合格族达到它。只要实际最大值是 M，取 M+1 就超过所有合格族的边数。",
+      "correspondence": "有限边族总共有限。设无 k 匹配的最大边数为 M。任取达到 M 的族，删边可得到每个较小基数的合格族，因此原论文最小迫使阈值是 M+1。题面两种计数由完整子族及其补集计数得到。",
+      "definitions": "顶点是 Fin n，边是 r 元有限子集，超图是边的有限集合。匹配是两两顶点不交的边子集，存在更大匹配蕴含存在恰有 k 条边的匹配。",
+      "hypotheses": "r≥3、k≥1、n≥rk 是全部合格参数条件。r=2 有经典定理，n<rk 则由完整边族直接给出最大值，k=1 的确定值保留在量词内。",
+      "reviewer": "site-review-5llJtEjtYsyIhVU49VrVRdRlf0fouNSbdB8IxSd9bos",
+      "scope": "仅审核第 1020 题精确边数的等式。1971 年第 14 项另述的不交三角形与回路、极值族分类、稳定性和分数或最小度条件都有不同的目标。",
+      "source_statement": "Erdős 1965 年文在第 93 页定义 f 为迫使 k 条独立 r 元边出现的最小边数，第 95 页式（9）猜测 f 是两个构造计数的最大值加一。1971 年第 14 项第 103 页式（4）重述该猜想。"
+    },
+    "dependencies": "固定目标直接使用 Mathlib 的 Fin、Finset、Disjoint 和 Nat.choose。固定 Formal Conjectures 版本 `9bc65daced6ad17f08f3fada894af359ce75c38b` 通过 Finite.lean 的 IsUniform、HasHypergraphMatching 与 extremalNumber 表达同一优化问题。上游 `erdos_1020` 仍有 `sorry`。本次对照依据冻结文本与有限集合数学语义。",
+    "domains": "任意 n 元顶点集可双射到 Fin n，孤立顶点留在顶点域内。边大小、匹配大小和候选数值都是自然数。n≥rk、k≥1 给出 n−(k−1)=n−k+1，且从全部边数扣去补集边数无截断。",
+    "nonvacuity": "空族总满足冻结的资格条件。完整子族和固定集合命中族在整个冻结范围内分别达到两个候选数值。n≥rk 时完全超图存在 k 匹配，因此原论文的迫使阈值具有可实现的意义。",
+    "preparer": "site-publication-0671d4529d84f5565ec5ff5f751d71a927255782",
+    "reviewer": "site-review-5llJtEjtYsyIhVU49VrVRdRlf0fouNSbdB8IxSd9bos",
+    "source_sha256": "1a3c5f72a507f8163f028cef217a6e8a122e82b0631fa7d192ea670e4e4db978",
+    "target_digest": "3819d0c9c5f6d0deb527ea923f9e7b169ae26fafd016cd01b138061edaa47ed1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "A problem on independent r-tuples, p. 93 (threshold and cover-family definitions), pp. 94–95 (large-vertex theorem), and p. 95, equation (9) (conjecture). Restated in Some unsolved problems in graph theory and combinatorial analysis, item 14, pp. 102–103, equation (4).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős formulated the conjecture and proved the large-vertex range in the original paper. Paul Erdős and Tibor Gallai proved the graph case. Paul Erdős, Chao Ko, and Richard Rado proved the two-edge case in the admissible range. Peter Frankl completed the three-uniform case following work by Frankl, Rödl, and Ruciński and by Łuczak and Mieczkowska. Jianfeng Hou, Caiyun Hu, and Xizhi Liu obtained the four-uniform formula for sufficiently large matching parameters. Mengyu Cao, Hong Liu, and Haixiang Zhang extended the range in general uniformity in which the family of edges meeting a fixed set is extremal.",
+    "revision": "0671d4529d84f5565ec5ff5f751d71a927255782",
+    "sha256": "1a3c5f72a507f8163f028cef217a6e8a122e82b0631fa7d192ea670e4e4db978"
+  },
+  "source_digest": "1a3c5f72a507f8163f028cef217a6e8a122e82b0631fa7d192ea670e4e4db978",
+  "sources": {
+    "README.md": {
+      "sha256": "1a3c5f72a507f8163f028cef217a6e8a122e82b0631fa7d192ea670e4e4db978"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (n r k : ℕ), 3 ≤ r → 0 < k → r * k ≤ n →\n  let admissible : Finset (Finset (Fin n)) → Prop := fun edges =>\n    (∀ edge ∈ edges, edge.card = r) ∧\n      ¬ (∃ matching : Finset (Finset (Fin n)),\n        matching ⊆ edges ∧ matching.card = k ∧\n          (∀ edge ∈ matching, ∀ other ∈ matching, edge ≠ other → Disjoint edge other))\n  let bound := max (Nat.choose (r * k - 1) r)\n    (Nat.choose n r - Nat.choose (n - (k - 1)) r)\n  (∀ edges : Finset (Finset (Fin n)), admissible edges → edges.card ≤ bound) ∧\n    (∃ edges : Finset (Finset (Fin n)), admissible edges ∧ edges.card = bound)\n)\n",
+    "state": "preparing",
+    "target_digest": "3819d0c9c5f6d0deb527ea923f9e7b169ae26fafd016cd01b138061edaa47ed1"
+  },
+  "target_id": "proposition"
+}
