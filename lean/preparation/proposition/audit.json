@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=rk 仍满足假设，对应 k 条 r 元不交边恰用全部顶点。k=1 也在量词范围内。",
+      "clause": "parameter-range",
+      "conclusion": "只要同时满足三个条件，该组三元组就要满足候选边数的普遍上界与可达性。",
+      "definitions": "n 是顶点集基数，r 是每条边的顶点数，k 是需要排除的匹配大小。",
+      "dependencies": "r*k≤n 保证能在同一批 n 个顶点上容纳 rk−1 元载体和 k−1 元命中集。",
+      "hypotheses": "三个不等式合起来推出 n≥r≥3 和 1≤k≤n，所以题面整数的合格范围与 Lean 自然数相同。",
+      "nonvacuity": "任取 r≥3 和 k≥1，n=rk 就给出一组合格参数，完全超图包含由分块得到的 k 条不交边。",
+      "quantifiers": "对每一组自然数 n、r、k 都施加蕴含，依次读出均匀度、禁配条数和顶点数条件。",
+      "scope_and_credit": "1965 年式（9）后的文字已把 r=2 归于 Erdős–Gallai。第 1020 题保留 r≥3 的一般均匀度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空边族也满足均匀性。即使某个顶点不出现在任意一条边里，它仍计入 n。",
+      "clause": "simple-uniform-edges",
+      "conclusion": "合格边族是全部 r 元子集所组成集合的子族，edges.card 就是这种简单超图的边数。",
+      "definitions": "Fin n 有 n 个标签，内层 Finset 表示顶点子集，外层 Finset 表示无重边的子集族。",
+      "dependencies": "任意 n 元顶点集可双射重标号为 Fin n。重标号保留边的基数、集合相等与不交性。",
+      "hypotheses": "顶点标签取遍 Fin n，所以边的每一个成员都来自共同的有限顶点集。均匀性只再要求每条边有 r 个顶点。",
+      "nonvacuity": "在 n≥rk 时至少可以选出一条 r 元边，也可组成全部 r 元子集的完全超图，之后再检查匹配条件。",
+      "quantifiers": "对候选边族中每条边要求相同的基数 r，约束只作用于该族实际包含的边。",
+      "scope_and_credit": "原文第 93 页用 r-tuples 描述边，并按不同 r 元子集计数。现代文献以 r 元子集族明确写出同一约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时单边匹配的成对条件自动成立，所以每个非空边族都被排除，空边族是唯一合格族。",
+      "clause": "forbidden-matching",
+      "conclusion": "admissible 的第二个条件等价于匹配数 ν≤k−1，因为更大的匹配可截取恰好 k 条边。",
+      "definitions": "matching ⊆ edges 保证每条匹配边都来自原超图。Disjoint 比较两条边的顶点集合。",
+      "dependencies": "均匀性从匹配包含于 edges 继承。大小恰为 k 与至少为 k 的等价性使用有限集合的选取。",
+      "hypotheses": "只有 edge ≠ other 的情形需要检验不交，因此每条非空边与其自身相交完全符合定义。",
+      "nonvacuity": "在 k≥1 时空族没有大小为 k 的子族。若边都命中某个 k−1 元集合，两两不交的边将各需一个不同的命中点。",
+      "quantifiers": "先否定大小恰为 k 的匹配的存在，再对每个候选匹配中的任意两条不同边要求不交。",
+      "scope_and_credit": "Erdős 1965 年第 93 页把 independent r-tuples 定义为任意两条都没有共同顶点。固定上游 Finite.lean 的 Pairwise Disjoint 表达相同条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 k=1 时载体只有 r−1 个顶点，第一项为零。当 n=rk 时载体恰比总顶点数少一。",
+      "clause": "clique-count",
+      "conclusion": "第一项是可行边数，因为 k 条互不相交的 r 元边将需要 rk 个不同的载体顶点。",
+      "definitions": "Nat.choose (r * k - 1) r 计数该载体上的全部无序 r 元子集，载体外顶点作为孤立点。",
+      "dependencies": "边数用 r 元子集的组合计数，禁止匹配用有限不交并集的基数是各边基数之和。",
+      "hypotheses": "r≥3、k≥1 保证 rk≥1，自然数减一有通常的整数含义。n≥rk 保证载体可以嵌入。",
+      "nonvacuity": "k≥2 时载体至少包含 r 个点，确实存在边。其余顶点不参与这族边，所以顶点总数仍可任意增大。",
+      "quantifiers": "对每一组合格参数可在 Fin n 任选一个 rk−1 元子集，并把它的所有 r 元子集一并选入边族。",
+      "scope_and_credit": "Erdős 1965 年第 95 页式（9）的二项式项对应完整 r 元子集族。该构造适用于全部冻结参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 时固定集合为空，补集是全部顶点，两个二项式相减为零。k=2 时边族由所有含一个固定点的边组成。",
+      "clause": "cover-count",
+      "conclusion": "第二项是可行边数。若 k 条边互不相交且都命中固定集合，则可在集合中选出 k 个不同的命中点。",
+      "definitions": "命中族是完全 r 均匀边族去掉完全落在固定集合补集中的边。补集大小为 n−(k−1)。",
+      "dependencies": "补集计数给出原文 g 的同一个数。式（4）改按命中点数逐项计数，二者是对同一边族的计数。",
+      "hypotheses": "n≥rk 和 k≥1 保证 n≥k−1，补集基数恰为 n−k+1。补集边族嵌入完全边族，故计数相减也不会截断。",
+      "nonvacuity": "k≥2 时可选一个命中点和 r−1 个其他顶点，因为 n≥r，所以此构造至少含有一条边。",
+      "quantifiers": "每组合格参数都可先固定一个 k−1 元顶点集，然后纳入所有与该集合至少相交一次的 r 元边。",
+      "scope_and_credit": "Erdős 1965 年第 93 页定义 g 并先得阈值大于 g，第 94–95 页在充分多顶点时证明阈值恰为 1+g。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=rk 时随机等分成 k 条 r 元边。每个分块至多有 k−1 条属于合格族，取期望即得上界 (k−1)·C(n,r)/k=C(n−1,r)。",
+      "clause": "upper-bound",
+      "conclusion": "所有合格边族的边数都不超过候选最大值。等价地，至少多一条边就必须出现大小为 k 的匹配。",
+      "definitions": "bound 是完全子族和固定集合命中族的计数最大值，edges.card 计数超图中实际选入的边。",
+      "dependencies": "从源文的最小迫使阈值过渡到此上界，使用任意大边族可删边取指定基数子族，且删边保留无匹配性。",
+      "hypotheses": "上界只要求简单、r 均匀、具有 n 个顶点且无 k 匹配，允许边族具有更小的匹配数。",
+      "nonvacuity": "空族使全称式有实例，两个有明确定义的可行构造又表明数值上界的比较并非任意选取。",
+      "quantifiers": "固定 n、r、k 后，对每个合格边族都给同一个上界。任何同域超界边族都会否定这个全称式。",
+      "scope_and_credit": "这一上界是原猜想的实质。Frankl 解决 r=3，Hou–Hu–Liu 证明 r=4 且 k−1≥6004 的所有合格顶点数，Cao–Liu–Zhang 证明一般均匀度的特定命中族区间。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两项相等时任一构造都可作见证。k=1 时两项均零，两种构造给出同一空边族。",
+      "clause": "attainment",
+      "conclusion": "上界与可达性合在一起断言候选数值就是最大边数。题目只求最大值，达到者可以有多种。",
+      "definitions": "admissible 确保取等边族同样均匀且无 k 匹配。等式把见证的基数与候选数值逐项接起来。",
+      "dependencies": "有限子集的基数计数给出两个见证的大小，自然数全序保证其中一个大小恰为 max。",
+      "hypotheses": "n≥rk 足以构造两种边族。两项比较后选较大者对应的构造即可得到该组参数的见证。",
+      "nonvacuity": "两种明确构造独立给出可达性，因此否定冻结全称命题可由一组合格参数上的超界边族实现。",
+      "quantifiers": "对每组 n、r、k，都在同一 Fin n 上存在一个取等的边族。见证可以随参数和两个计数的大小而变化。",
+      "scope_and_credit": "原论文给出候选值并定义命中族。现代文献列出同一对见证。这里的存在式表达极值可达，等号情形分类属于其他结论。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=rk−1 时完全族也等于第一构造。若 n 更小，第一项可超过总边数，例如 n=4、r=3、k=2 时分别是 10 和 4。",
+      "clause": "small-vertex-range",
+      "conclusion": "在守卫外，完全超图能取到总边数 C(n,r)。猜想的普遍上界与达到命题在 Lean 中从 n=rk 起断言。",
+      "definitions": "完全 r 均匀超图取全部 r 元子集。它在 n<rk 时仍合格，因为每个 k 匹配的顶点并都需有 rk 个元素。",
+      "dependencies": "固定上游从 rk−1 起。把唯一多出的一层用完全族和 C(n,r) 的平凡上界解决，就得到同一猜想。",
+      "hypotheses": "该题面句使用与 Lean 守卫互补的 n<rk 条件，作为题目的范围说明。守卫本身选择 n≥rk 的非平凡区间。",
+      "nonvacuity": "当 r≤n<rk 时完全族可以有正边数并仍然合格。当 n<r 时没有任何 r 元边，总边数是零。",
+      "quantifiers": "这个守卫控制全称命题对哪些 n 提出猜想。题面另述固定 r≥3、k≥1 时所有更小顶点数的直接结论。",
+      "scope_and_credit": "1965 年原文第 93 页已指出 k=2 时 n<2r 的容量限制。Cao–Liu–Zhang v2 第 2 页对任意匹配参数写出相同的非平凡下界。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "17c2f023e5667ae18580108028dc7d1c152531f015b18fce70c87130d7822847",
+  "repository": "lean4human/L4H-20261213-082145-CE53-ErdosMatchingConjecture",
+  "reviewer_operation": "site-review-5llJtEjtYsyIhVU49VrVRdRlf0fouNSbdB8IxSd9bos",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结坐标为 revision 3、sourceRevision 0671d4529d84f5565ec5ff5f751d71a927255782、targetDigest 3819d0c9c5f6d0deb527ea923f9e7b169ae26fafd016cd01b138061edaa47ed1。管理详情的双语题名、题面和假设与冻结 README 相符，管理 Lean 表达式与 Target.lean 中的完整命题体相符。冻结 README 的 SHA-256 为 1a3c5f72a507f8163f028cef217a6e8a122e82b0631fa7d192ea670e4e4db978。指定 KaTeX 0.19.1 对每种语言的一条展示公式与十四处行内公式均严格渲染通过，输入直接取冻结 README。目标只做源文与 Lean 文本语义核对，未运行本机 Lean 或 Lake。\n\n1965 年论文第 93 页定义 G、独立性、阈值 f 及 g，第 95 页在 “It is not impossible that” 后写式（9），并说一般情形未解。1971 年第 14 项的式（4）再次并列同样两项。第 93 页 g 计数命中固定 k−1 个点的边，补集计数给出 C(n,r)−C(n−k+1,r)。对每组参数，存在最大合格边数 M，取该族的任意较小子族仍合格。超过 M 的任何族都含禁配，所以源文 f=M+1。由第一构造的顶点容量和第二构造的不同命中点可知两项均可达到，原问是其最大值是否也是普遍上界。带合格参数和超界边族的一个有限例子足以否证。1965 年论文的发表年份有原卷与书目信息佐证，1964 年 10 月 2 日是收稿日期。[1965 年原文式（9）](https://users.renyi.hu/~p_erdos/1965-01.pdf#page=3) · [1971 年重述式（4）](https://users.renyi.hu/~p_erdos/1971-25.pdf#page=7)\n\n两篇 Erdős 原文的公式行未写出全部参数条件，Erdős Problems 的主显示同样省略了 n 的范围。第 1020 题的实质范围由有限顶点容量及现代陈述的 n≥rk 明确。固定上游 Erdos1020.erdos_1020 用 n≥rk−1。该版本多出的 n=rk−1 处，完全超图达到第一项 C(n,r)，且命中族大小至多 C(n,r)，故两版的普遍断言数学等价。n<rk−1 则使用冻结 README 另写的平凡表达式。更换标签、在匹配间取子集、自然数减法和空族情况均与固定目标吻合。上游 Git blob 9842171e966fb1ac0d5fafe05621002ed08b9ad0 已与原登记对上。[Erdős Problems #1020](https://www.erdosproblems.com/1020#content) · [固定上游命题](https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/1020.lean#L51-L77)\n\n创议者是 Paul Erdős，1965 年原文第 94–95 页的定理只解决顶点数相对 k 足够大的区间。r=2 的 Erdős–Gallai 图结果见原文式（1）–（2）及参考文献 [1]，k=2 的 Erdős–Ko–Rado 结果见式（3）和 [2]，其中 n≥2r。Frankl–Rödl–Ruciński 首先得到 n≥4k 的三均匀区间，Łuczak–Mieczkowska 在 k−1 充分大时解决所有合格 n，Peter Frankl 的 arXiv:1205.6847v1 第 1 页定理 1.1 完成 r=3，期刊版为 Discrete Applied Mathematics 216（2017），562–581。Frankl 按匹配数恰为 s 叙述，取 s≤k−1 后两项对 s 都单调，得到冻结文本的至多 k−1 形式。[Erdős–Gallai](https://doi.org/10.1007/BF02024498) · [Erdős–Ko–Rado](https://doi.org/10.1093/qmath/12.1.313) · [Łuczak–Mieczkowska](https://arxiv.org/abs/1202.4196) · [Frankl 定理 1.1](https://arxiv.org/pdf/1205.6847v1#page=1) · [Frankl 期刊版](https://doi.org/10.1016/j.dam.2016.08.003)\n\n近期论文统一换记号 s=k−1。Frankl、Lu、Ma、Wu 的 arXiv:2602.19230v2 定理 1.2 在 r=4、n≥5s 且 n 充分大时得命中族上界。Hou、Hu、Liu 的 arXiv:2605.26060v2 第 2 页定理 1.1 在 r=4、s≥6004 时覆盖全部 n≥4s+4。v1 的 6961 属于先前版本。Cao、Liu、Zhang 的 arXiv:2608.19118v2 第 2 页定理 1.2 对每个固定 r≥2，在 s≥s₀(r)、n≥(r+1)s 时证明命中族取极值。其推论 5.3 配合第 6 节末采用 Ling 的结果，在 r≥5 时进一步给出系数 r+0.6 的范围。第 2 页明确记载一般 r≥5 仍开放，与引文 open-as-of 的 2026-09-07 版本日期相符。[Frankl–Lu–Ma–Wu v2](https://arxiv.org/pdf/2602.19230v2#page=2) · [Hou–Hu–Liu v2](https://arxiv.org/pdf/2605.26060v2#page=2) · [Cao–Liu–Zhang v2](https://arxiv.org/pdf/2608.19118v2#page=2)\n\nOleksiy Babanskyy 于 2026-09-13 在目录登记了完整四均匀情形的证明主张。固定手稿定理 1.1 确实声称覆盖 s≥1 的所有 n≥4s+4，剩下 s=0 本来就是空族。手稿与作者报告的证书检查属同一作者证据，目录说明登记不提供独立审查结论。无论该主张后续如何确认，它的数学范围限于 r=4。Tapas Kumar Mishra 的一般解法主张已在 arXiv:2602.01471v6 于 2026-06-01 撤回。核得的近期材料中，全均匀度目标仍无可确认的证明或否证。[Babanskyy 公开主张](https://www.erdosproblems.com/forum/thread/1020/proof-claims#proof-claim-304) · [Babanskyy 固定手稿](https://github.com/aconsciousfractal/Four-Uniform-Erdos-Matching-Conjecture/blob/60ce10893953bcf3ac0642d992b18dc0ac41d5b9/paper/Four-Uniform-Erdos-Matching-Conjecture.pdf) · [Mishra 撤稿](https://arxiv.org/abs/2602.01471v6)\n\n同版管理详情用 `targetRegistration.kind=open-question` 和 `form=conjecture` 表述原文的精确提问。1965 年条目是带 Paul Erdős 及 1965 年 origin 的 `original-conjecture`，1971 年是作者重述，Thomas F. Bloom 的条目承担目录定位。Frankl、Hou–Hu–Liu 条目提供部分范围的证明背景，Cao–Liu–Zhang 条目的 `open-as-of` 对应原文具体日期与适用区间。七十年代重述、三均匀结果、四均匀工作和一般命中族区间均未被标为此完整冻结目标的 `written-proof` 或 `prior-solution`。冻结题面、目标、作者归功和书目角色与这些原件一致。",
+  "source_digest": "1a3c5f72a507f8163f028cef217a6e8a122e82b0631fa7d192ea670e4e4db978",
+  "target_id": "proposition"
+}
