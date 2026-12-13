@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-082145-CE53-ErdosMatchingConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3819d0c9c5f6d0deb527ea923f9e7b169ae26fafd016cd01b138061edaa47ed1",
+      "source": {
+        "revision": "584ea40fcc69fefa9b7e8829219aac4a85d48374",
+        "path": "README.md",
+        "sha256": "678d734108b8179109715b17ad36decde5400ef8e5cb39d9bb7c06820bbe28e2",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "A problem on independent r-tuples, p. 93 (threshold and cover-family definitions), pp. 94–95 (large-vertex theorem), and p. 95, equation (9) (conjecture). Restated in Some unsolved problems in graph theory and combinatorial analysis, item 14, pp. 102–103, equation (4).",
+        "prior_credit": "Paul Erdős formulated the conjecture and proved the large-vertex range in the original paper. Paul Erdős and Tibor Gallai proved the graph case. Paul Erdős, Chao Ko, and Richard Rado proved the two-edge case in the admissible range. Peter Frankl completed the three-uniform case following work by Frankl, Rödl, and Ruciński and by Łuczak and Mieczkowska. Jianfeng Hou, Caiyun Hu, and Xizhi Liu obtained the four-uniform formula for sufficiently large matching parameters. Mengyu Cao, Hong Liu, and Haixiang Zhang extended the range in general uniformity in which the family of edges meeting a fixed set is extremal."
+      },
+      "reading": {
+        "en": {
+          "statement": "Among all simple $r$-uniform hypergraphs on $n$ vertices with no $k$ pairwise vertex-disjoint edges, the maximum number of edges is\n\n$$\\max\\left\\{\\binom{rk-1}{r},\\ \\binom{n}{r}-\\binom{n-k+1}{r}\\right\\}.$$\n\nThe two terms count, respectively, all $r$-element subsets of a fixed set of $rk-1$ vertices and all $r$-element subsets meeting a fixed set of $k-1$ vertices.",
+          "title": "Erdős matching conjecture",
+          "value": "The conjecture predicts an exact edge threshold for forcing a matching in every uniformity. The formal statement specifies both the upper bound for every admissible family and its attainment on the same number of vertices."
+        },
+        "zh": {
+          "statement": "在所有具有 $n$ 个顶点且不含 $k$ 条两两顶点不交的边的简单 $r$ 均匀超图中，最大边数为\n\n$$\\max\\left\\{\\binom{rk-1}{r},\\ \\binom{n}{r}-\\binom{n-k+1}{r}\\right\\}.$$\n\n第一项计数固定的 $rk-1$ 个顶点中的所有 $r$ 元子集。第二项计数与固定的 $k-1$ 个顶点相交的所有 $r$ 元子集。",
+          "title": "埃尔德什匹配猜想",
+          "value": "猜想预测不同边大小下迫使匹配出现的精确边数阈值。形式化命题同时表达每个合格边族的上界，以及在相同顶点数下可以达到该上界。"
+        }
+      }
+    }
+  }
 }
