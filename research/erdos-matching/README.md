@@ -13,10 +13,10 @@ target="$root/lean/targets/proposition"
 lean_paths=$(cd "$root/lean/environment" && lake env printenv LEAN_PATH)
 export LEAN_PATH="$proof:$target:$lean_paths"
 cd "$proof"
-lean --trust=0 --root="$target" -o "$target/Target.olean" "$target/Target.lean"
-lean --trust=0 -o RainbowMatching.olean RainbowMatching.lean
-lean --trust=0 -o ErdosMatchingAttainment.olean ErdosMatchingAttainment.lean
-lean --trust=0 FrozenAttainment.lean
+lean +leanprover/lean4:v4.35.0 --trust=0 --root="$target" -o "$target/Target.olean" "$target/Target.lean"
+lean +leanprover/lean4:v4.35.0 --trust=0 -o RainbowMatching.olean RainbowMatching.lean
+lean +leanprover/lean4:v4.35.0 --trust=0 -o ErdosMatchingAttainment.olean ErdosMatchingAttainment.lean
+lean +leanprover/lean4:v4.35.0 --trust=0 FrozenAttainment.lean
 ```
 
 The general upper-bound clause remains open in this development. See Erdős’s original threshold constructions in the registered source and Zhi Ling’s fixed edition for the rainbow statement and the newer results. [Zhi Ling, arXiv v1](https://arxiv.org/pdf/2612.27190v1)
